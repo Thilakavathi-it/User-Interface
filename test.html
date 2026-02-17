@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Logic Verification - Nammastreet</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+
+        .test-case {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #0066cc;
+            margin-top: 0;
+            font-size: 1.2em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .vendor-row {
+            margin: 5px 0;
+            border-left: 3px solid #ddd;
+            padding-left: 10px;
+        }
+
+        .open {
+            border-color: green;
+        }
+
+        .closed {
+            border-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Logic Verification Output</h1>
+    <p>Running tests for <strong>User Interface Lead</strong> logic...</p>
+    <div id="output"></div>
+
+    <script>
+        // --- DATA & LOGIC TO TEST ---
+        const vendors = [
+            { id: 1, name: "Tea Corner", category: "tea", priceRange: "low", purpose: "food", studentFriendly: true, isOpen: true, rating: 4.5, approved: true },
+            { id: 2, name: "Sri Krishna Flowers", category: "flowers", priceRange: "medium", purpose: "stationery", studentFriendly: false, isOpen: true, rating: 4.8, approved: true },
+            { id: 3, name: "Annapoorna Mess", category: "food", priceRange: "low", purpose: "food", studentFriendly: true, isOpen: true, rating: 4.2, approved: true },
+            { id: 4, name: "Raja Petty Shop", category: "petty", priceRange: "low", purpose: "utility", studentFriendly: true, isOpen: false, rating: 3.9, approved: true },
+            { id: 5, name: "Evening Snacks Point", category: "snacks", priceRange: "low", purpose: "food", studentFriendly: true, isOpen: true, rating: 4.7, approved: true },
+            { id: 6, name: "Fake Shop (Unapproved)", category: "food", priceRange: "high", purpose: "food", studentFriendly: false, isOpen: true, rating: 1.0, approved: false }
+        ];
+
+        function runTest(title, criteria, expectedCount) {
+            const div = document.createElement('div');
+            div.className = 'test-case';
+
+            let html = `<h2>${title}</h2>`;
+            html += `<p>Criteria: <code>${JSON.stringify(criteria)}</code></p>`;
+
+            // FILTER
+            let filtered = vendors.filter(v => {
+                if (!v.approved) return false;
+                const matchesName = !criteria.query || v.name.toLowerCase().includes(criteria.query.toLowerCase());
+                const matchesCategory = !criteria.category || criteria.category === 'all' || v.category === criteria.category;
+                const matchesPrice = !criteria.price || criteria.price === 'all' || v.priceRange === criteria.price;
+                const matchesPurpose = !criteria.purpose || criteria.purpose === 'all' || v.purpose === criteria.purpose;
+                const matchesStudent = !criteria.studentOnly || v.studentFriendly;
+                return matchesName && matchesCategory && matchesPrice && matchesPurpose && matchesStudent;
+            });
+
+            // SORT
+            filtered.sort((a, b) => {
+                if (a.isOpen && !b.isOpen) return -1;
+                if (!a.isOpen && b.isOpen) return 1;
+                return b.rating - a.rating;
+            });
+
+            // VERIFY
+            const countMatch = expectedCount !== undefined ? (filtered.length === expectedCount) : true;
+            html += `<p>Found: <strong>${filtered.length}</strong> (Expected: ${expectedCount !== undefined ? expectedCount : 'N/A'}) - ${countMatch ? '<span class="pass">PASS</span>' : '<span class="fail">FAIL</span>'}</p>`;
+
+            html += '<div>';
+            filtered.forEach(v => {
+                const status = v.isOpen ? "OPEN" : "CLOSED";
+                const color = v.isOpen ? "green" : "red";
+                html += `<div class="vendor-row ${v.isOpen ? 'open' : 'closed'}">
+                            <strong style="color:${color}">[${status}]</strong> 
+                            ${v.name} (${v.category}) 
+                            <span style="color:#666">Rating: ${v.rating}</span>
+                         </div>`;
+            });
+            html += '</div>';
+
+            div.innerHTML = html;
+            document.getElementById('output').appendChild(div);
+        }
+
+        // --- EXECUTING TESTS ---
+        runTest("Test 1: Default View", {}, 5);
+        runTest("Test 2: Search for 'Tea'", { query: "Tea" }, 1);
+        runTest("Test 3: Filter Purpose 'Food' & Low Price", { purpose: "food", price: "low" }, 3);
+        runTest("Test 4: Filter Category 'Petty'", { category: "petty" }, 1);
+        runTest("Test 5: Unapproved Vendors", { query: "Fake" }, 0);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Details - Nammastreet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Nammastreet</h1>
+        </div>
+        <nav>
+            <a href="home.html">Home</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Back Button -->
+        <a href="home.html"
+            style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-bottom: 1rem;">←
+            Back to Home</a>
+
+        <!-- Shop Header Image -->
+        <div class="shop-header">
+            <img id="shop-img" src="" alt="Shop Image">
+        </div>
+
+        <!-- Shop Information -->
+        <div class="shop-info">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h1 id="shop-name" style="margin-bottom: 0.5rem;">Shop Name</h1>
+                    <p id="shop-address" style="color: #555; font-size: 1.1rem;">Location</p>
+                    <p style="color: #333; margin-top: 0.2rem;">Contact: <span id="shop-contact">Loading...</span></p>
+                </div>
+                <div style="text-align: right;">
+                    <span id="shop-status"
+                        style="font-weight: bold; display: inline-block; margin-bottom: 0.5rem;">Status</span>
+                    <br>
+                    <span id="shop-crowd" style="font-size: 0.9rem; font-weight: 500;">Crowd: ...</span>
+                </div>
+            </div>
+
+            <p id="shop-desc" style="margin-top: 1.5rem; color: #444; line-height: 1.6; font-style: italic;"></p>
+
+            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #eee;">
+
+            <!-- Menu Section -->
+            <h2 class="section-title">Menu / Items</h2>
+            <div id="menu-list">
+                <!-- Menu items injected here -->
+            </div>
+
+            <!-- Ratings Section -->
+            <div class="rating-box">
+                <h3>Customer Ratings</h3>
+                <div class="rating-large">0.0</div>
+                <div id="rating-stars" style="color: orange; font-size: 1.5rem; margin: 0.5rem 0;">★★★★★</div>
+                <div id="rating-count" style="color: #666; margin-bottom: 1rem;">(0 ratings)</div>
+
+                <div id="user-rating-input" class="star-input">
+                    <!-- Stars injected via JS -->
+                </div>
+                <div>
+                    <button id="btn-submit-rating" class="btn btn-primary">Submit Rating</button>
+                    <p id="rating-msg" style="color: green; margin-top: 0.5rem; display: none;">Thanks for rating!</p>
+                </div>
+            </div>
+
+            <!-- Report Section -->
+            <div
+                style="text-align: center; margin-top: 2rem; padding: 1rem; border: 1px solid #ffebee; border-radius: 8px; background-color: #fffaf0;">
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Is this listing incorrect or closed?
+                </p>
+                <button id="btn-report" class="btn btn-danger" style="font-size: 0.8rem;">Report Shop</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script src="user.js"></script>
+</body>
+
+</html>

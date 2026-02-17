@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nammastreet - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Nammastreet</h1>
+        </div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Search & Filter Section -->
+        <section class="filters">
+            <div class="filter-group" style="flex: 100%; min-width: 300px;">
+                <label><strong>Search</strong></label>
+                <input type="text" id="search-name" placeholder="Search by shop name (e.g., Tea)...">
+            </div>
+
+            <div class="filter-group">
+                <label><strong>Category</strong></label>
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="flowers">Flower Shops</option>
+                    <option value="tea">Tea Stalls</option>
+                    <option value="food">Mess/Food</option>
+                    <option value="petty">Petty Shops</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><strong>Price Range</strong></label>
+                <select id="filter-price">
+                    <option value="all">Any Price</option>
+                    <option value="low">Low (₹)</option>
+                    <option value="medium">Medium (₹₹)</option>
+                    <option value="high">High (₹₹₹)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><strong>Purpose</strong></label>
+                <select id="filter-purpose">
+                    <option value="all">All Purposes</option>
+                    <option value="food">Food & Dining</option>
+                    <option value="utility">Daily Utility</option>
+                    <option value="stationery">Stationery/Other</option>
+                </select>
+            </div>
+
+            <div class="filter-group display-flex" style="display: flex; align-items: center; margin-top: 15px;">
+                <input type="checkbox" id="filter-student"
+                    style="width: auto; margin: 0 10px 0 0; height: 18px; width: 18px;">
+                <label for="filter-student" style="cursor:pointer;">Student Friendly</label>
+            </div>
+        </section>
+
+        <!-- Today's Special Section -->
+        <h2 class="section-title">Today's Special</h2>
+        <div id="specials-list" class="grid" style="margin-bottom: 2rem;">
+            <!-- Special items will be injected here -->
+        </div>
+
+        <!-- All Vendors Section -->
+        <h2 class="section-title">Nearby Vendors</h2>
+        <div id="vendor-list" class="grid">
+            <!-- Vendor cards will be injected here -->
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script src="user.js"></script>
+</body>
+
+</html>
